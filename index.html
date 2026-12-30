@@ -465,7 +465,7 @@
     function withDiaryCheck(item, prog) {
       const base = prog || '(내용 없음)';
       if (!needsDiaryCheck(item)) return base;
-      return `${base}\n• 일기장 체크하기`;
+      return `• 일기장 체크하기\n${base}`;
     }
     function getSession(item, dateStr) {
       const dates = DATA.dayDates[item.dayPattern] || [];
