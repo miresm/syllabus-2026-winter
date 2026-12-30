@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="겨울 진도표" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>2026 겨울학기 수업 진도표 · 이미례 선생님</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='67' font-size='54' text-anchor='middle' fill='white'>📘</text></svg>" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #e2e8f0;
+      --divider: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --secondary: #dbeafe;
+      --secondary-fg: #1d4ed8;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    html.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --content: #0f172a;
+      --border: #334155;
+      --divider: #334155;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --secondary: #1e3a5f;
+      --secondary-fg: #93c5fd;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 24px 24px 56px; }
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-secondary { background: var(--secondary); color: var(--secondary-fg); }
+    .badge-primary { background: var(--primary); color: var(--primary-fg); }
+    .badge-outline { border: 1px solid var(--border); color: var(--muted); font-weight: 500; }
+    .badge-rect {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s, color 0.15s;
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn:hover { background: var(--secondary); color: var(--secondary-fg); }
+    .btn-primary {
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-primary:hover { opacity: 0.92; background: var(--primary); color: var(--primary-fg); }
+    input[type="date"], select {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-label input { accent-color: var(--primary); }
+    .strip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .month-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .month-btn.active {
+      background: var(--secondary);
+      color: var(--secondary-fg);
+    }
+    .date-chip {
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    .date-chip.today {
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .date-chip.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px 12px;
+    }
+    .banner-date { font-size: 17px; font-weight: 800; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .period-card { display: flex; flex-direction: column; gap: 10px; }
+    .period-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .period-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .period-time {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .class-name { margin: 0; font-size: 16px; font-weight: 800; }
+    .book-line {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .book-line strong { color: var(--fg); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 700px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .info-box {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .info-label {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .info-label.prog { color: var(--primary); }
+    .info-label.hw { color: var(--muted); }
+    .info-body { font-size: 13.5px; line-height: 1.55; word-break: keep-all; }
+    .extra-wrap {
+      padding-top: 10px;
+      margin-top: 2px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .extra-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .next-row {
+      padding-top: 8px;
+      border-top: 1px solid var(--divider);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .next-row strong { color: var(--fg); }
+    .empty-card {
+      text-align: center;
+      padding: 28px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .hidden { display: none !important; }
+    .class-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .class-bar select { flex: 1; min-width: 220px; width: 100%; }
+    .session-card.is-today { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .link-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+    .link-btn:hover { text-decoration: underline; color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <div class="title-row">
+          <h1>2026 겨울학기 수업 진도표</h1>
+          <span class="badge badge-secondary">이미례 선생님</span>
+        </div>
+        <p class="subtitle">월·수·금 시간표 · 엘브릿지 &amp; 엘칸 겨울학기 실라부스 기준</p>
+      </div>
+      <div class="header-actions">
+        <div class="seg-tabs">
+          <button id="tab-date" type="button" class="seg-btn active">날짜별 진도</button>
+          <button id="tab-class" type="button" class="seg-btn">반별 전체 진도</button>
+        </div>
+        <button id="btn-theme" type="button" class="icon-btn" title="다크/라이트 모드 전환">🌓</button>
+      </div>
+    </header>
+
+    <!-- DATE VIEW -->
+    <section id="view-date">
+      <div class="card controls">
+        <div class="controls-top">
+          <div class="nav-group">
+            <button id="btn-prev" type="button" class="btn">◀ 이전</button>
+            <input id="date-input" type="date" min="2026-12-08" max="2027-03-15" />
+            <button id="btn-next" type="button" class="btn">다음 ▶</button>
+          </div>
+          <div class="nav-group">
+            <button id="btn-today" type="button" class="btn btn-primary">오늘</button>
+            <label class="checkbox-label">
+              <input id="chk-homeroom" type="checkbox" />
+              <span>담임반만</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="strip-row">
+          <span class="muted">월 선택:</span>
+          <div id="month-tabs" class="strip-row" style="padding-bottom:0;"></div>
+        </div>
+        <div id="date-chips" class="strip-row"></div>
+      </div>
+
+      <div id="date-banner" class="banner"></div>
+      <div id="schedule-list" class="stack"></div>
+    </section>
+
+    <!-- CLASS VIEW -->
+    <section id="view-class" class="hidden">
+      <div class="card class-bar">
+        <label for="class-select" class="muted" style="font-weight:700;">수업 반 선택</label>
+        <select id="class-select"></select>
+      </div>
+      <div id="class-detail" class="stack"></div>
+    </section>
+  </div>
+
+  <script>
+    // Compute today's date in Korea Standard Time (Asia/Seoul)
+    function getKstToday() {
+      const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+      return fmt.format(new Date());
+    }
+    const TODAY = getKstToday();
+
+    const DATA = {"dayDates":{"월":["2026-12-14","2026-12-21","2026-12-28","2027-01-04","2027-01-11","2027-01-18","2027-01-25","2027-02-01","2027-02-15","2027-02-22","2027-03-01","2027-03-08"],"수":["2026-12-16","2026-12-23","2026-12-30","2027-01-06","2027-01-13","2027-01-20","2027-01-27","2027-02-03","2027-02-10","2027-02-17","2027-02-24","2027-03-03"],"금":["2026-12-11","2026-12-18","2027-01-08","2027-01-15","2027-01-22","2027-01-29","2027-02-05","2027-02-12","2027-02-19","2027-02-26","2027-03-05","2027-03-12"],"월수":["2026-12-14","2026-12-16","2026-12-21","2026-12-23","2026-12-28","2026-12-30","2027-01-04","2027-01-06","2027-01-11","2027-01-13","2027-01-18","2027-01-20","2027-01-25","2027-01-27","2027-02-01","2027-02-03","2027-02-10","2027-02-15","2027-02-17","2027-02-22","2027-02-24","2027-03-01","2027-03-03","2027-03-08"],"수금":["2026-12-11","2026-12-16","2026-12-18","2026-12-23","2026-12-30","2027-01-06","2027-01-08","2027-01-13","2027-01-15","2027-01-20","2027-01-22","2027-01-27","2027-01-29","2027-02-03","2027-02-05","2027-02-10","2027-02-12","2027-02-17","2027-02-19","2027-02-24","2027-02-26","2027-03-03","2027-03-05","2027-03-10"],"월수금":["2026-12-11","2026-12-14","2026-12-16","2026-12-18","2026-12-21","2026-12-23","2026-12-28","2026-12-30","2027-01-04","2027-01-06","2027-01-08","2027-01-11","2027-01-13","2027-01-15","2027-01-18","2027-01-20","2027-01-22","2027-01-25","2027-01-27","2027-01-29","2027-02-01","2027-02-03","2027-02-05","2027-02-10","2027-02-12","2027-02-15","2027-02-17","2027-02-19","2027-02-22","2027-02-24","2027-02-26","2027-03-01","2027-03-03","2027-03-05","2027-03-08","2027-03-10","2027-03-12"],"월수금_엘칸":["2026-12-11","2026-12-14","2026-12-16","2026-12-18","2026-12-21","2026-12-23","2026-12-28","2026-12-30","2027-01-04","2027-01-06","2027-01-08","2027-01-11","2027-01-13","2027-01-15","2027-01-18","2027-01-20","2027-01-22","2027-01-25","2027-01-27","2027-01-29","2027-02-01","2027-02-03","2027-02-05","2027-02-10","2027-02-12","2027-02-15","2027-02-17","2027-02-19","2027-02-22","2027-02-24","2027-02-26","2027-03-01","2027-03-03","2027-03-05","2027-03-08","2027-03-10"]},"slots":[{"dow":"월","p":1,"time":"2:40~3:20","cls":"Mayflower1_2b","hr":"이미례","book":"Grammar plus writing starter 1","displayBook":"Grammar plus writing starter 1","bookKey":"Mayflower1|4","dayPattern":"월","level":"Mayflower1"},{"dow":"월","p":2,"time":"3:20~4:00","cls":"Bridge1_2b","hr":"이미례","book":"Reading(2)","displayBook":"English trophy 1 (Reading 2)","bookKey":"Bridge1|4","dayPattern":"월수","level":"Bridge1"},{"dow":"월","p":3,"time":"4:05~4:50","cls":"Frontier3_MWF_4a","hr":"채주연","book":"기적의영어문장쓰기2","displayBook":"기적의영어문장쓰기2","bookKey":"Frontier3|4","dayPattern":"월","level":"Frontier3"},{"dow":"월","p":4,"time":"4:50~5:35","cls":"Mayflower1_MWF_4b","hr":"채주연","book":"Grammar plus writing starter 1","displayBook":"Grammar plus writing starter 1","bookKey":"Mayflower1|4","dayPattern":"월","level":"Mayflower1"},{"dow":"월","p":5,"time":"5:45~6:30","cls":"Eldorado1_MWF_5a","hr":"이미례","book":"Grammar Bite 1","displayBook":"Grammar Bite 1 · Bricks Listening(개별과제)","bookKey":"Eldorado1|4","dayPattern":"월","level":"Eldorado1"},{"dow":"월","p":6,"time":"6:30~7:15","cls":"Prime_MWF_5a","hr":"김제나","book":"주니어 리딩튜터 1(2)","displayBook":"주니어 리딩튜터 1 (엘칸 실라부스)","bookKey":"Prime|0","dayPattern":"월수","level":"Prime","extras":[{"book":"뜯어먹는 중학 영단어 1200 완성","displayBook":"뜯어먹는 중학 영단어 1200 완성 (뜯먹영)","bookKey":"Prime|4","dayPattern":"월수금_엘칸","labelPattern":"월수금","total":36}]},{"dow":"수","p":1,"time":"2:40~3:20","cls":"Bridge1_2b","hr":"이미례","book":"Reading(2)","displayBook":"English trophy 1 (Reading 2)","bookKey":"Bridge1|4","dayPattern":"월수","level":"Bridge1"},{"dow":"수","p":2,"time":"3:20~4:00","cls":"Frontier1_2a","hr":"이미례","book":"초등영문법 3800제 starter","displayBook":"초등영문법 3800제 starter","bookKey":"Frontier1|4","dayPattern":"수","level":"Frontier1"},{"dow":"수","p":3,"time":"4:05~4:50","cls":"Goldrush2_MWF_4a","hr":"이유나","book":"기적의문법영작 1","displayBook":"기적의문법영작 1","bookKey":"Goldrush2|4","dayPattern":"수","level":"Goldrush2"},{"dow":"수","p":4,"time":"4:50~5:35","cls":"Bridge1_4a_MWF_4a","hr":"이미례","book":"Reading(2)","displayBook":"English trophy 1 (Reading 2)","bookKey":"Bridge1|4","dayPattern":"수금","level":"Bridge1"},{"dow":"수","p":5,"time":"5:45~6:30","cls":"Goldrush2_MWF_5b","hr":"채주연","book":"기적의문법영작 1","displayBook":"기적의문법영작 1","bookKey":"Goldrush2|4","dayPattern":"수","level":"Goldrush2"},{"dow":"수","p":6,"time":"6:30~7:15","cls":"Prime_MWF_5a","hr":"김제나","book":"주니어 리딩튜터 1(2)","displayBook":"주니어 리딩튜터 1 (엘칸 실라부스)","bookKey":"Prime|0","dayPattern":"월수","level":"Prime","extras":[{"book":"뜯어먹는 중학 영단어 1200 완성","displayBook":"뜯어먹는 중학 영단어 1200 완성 (뜯먹영)","bookKey":"Prime|4","dayPattern":"월수금_엘칸","labelPattern":"월수금","total":36}]},{"dow":"금","p":1,"time":"2:40~3:20","cls":"Mayflower3_2a","hr":"이은선","book":"The best reading 6.2","displayBook":"(Nonfiction) The best reading 6.2","bookKey":"Mayflower3|0","dayPattern":"금","level":"Mayflower3"},{"dow":"금","p":2,"time":"3:20~4:00","cls":"Bridge2_2b","hr":"이미례","book":"Listening stage starter 1","displayBook":"Listening stage starter 1","bookKey":"Bridge2|1","dayPattern":"금","level":"Bridge2"},{"dow":"금","p":3,"time":"4:05~4:50","cls":"Goldrush1_MWF_4b","hr":"이미례","book":"쓰기에 강한 그래머킹2","displayBook":"쓰기에 강한 초등영문법 그래머킹 2","bookKey":"Goldrush1|4","dayPattern":"금","level":"Goldrush1"},{"dow":"금","p":4,"time":"4:50~5:35","cls":"Bridge1_4a_MWF_4a","hr":"이미례","book":"Reading(2)","displayBook":"English trophy 1 (Reading 2)","bookKey":"Bridge1|4","dayPattern":"수금","level":"Bridge1"},{"dow":"금","p":5,"time":"5:45~6:30","cls":"Mayflower3_MWF_5a","hr":"이미례","book":"쓰기에 강한 그래머킹1","displayBook":"쓰기에 강한 초등영문법 그래머킹 1","bookKey":"Mayflower3|4","dayPattern":"금","level":"Mayflower3"},{"dow":"금","p":6,"time":"6:30~7:15","cls":"Goldrush2_MWF_5a","hr":"Jenny","book":"기적의문법영작 1","displayBook":"기적의문법영작 1","bookKey":"Goldrush2|4","dayPattern":"금","level":"Goldrush2"}],"books":{"Mayflower1|4":[["1회","No Homework","Chapter 1 Unit 1"],["2회","Chapter 1 Unit 1 workbook완료하기","Chapter 1 Unit 2"],["3회","Chapter 1 Unit 2  workbook완료하기","Paragraph writing based on chapter 1"],["4회","선생님이 주시는 과제 완료하기","Chapter 2 Unit 1"],["5회","Chapter 2 Unit 1 workbook완료하기","Chapter 2 Unit 2"],["6회","Chapter 2 Unit 2 workbook완료하기","Paragraph writing based on chapter 2/동사의~ing형만 외워기 설명해주기*mayflower 1 workbook 앞쪽에서확인"],["7회","선생님이 주시는 과제 완료하기","Chapter 3 Unit 1/동사의~ing형만 외워기 설명해주기*mayflower 1 workbook 앞쪽에서확인"],["8회","선생님이 주시는 과제 완료하기","Chapter 3 Unit 2"],["9회","선생님이 주시는 과제 완료하기","Paragraph writing based on chapter 3"],["10회","선생님이 주시는 과제 완료하기","선생님 개별 진도"],["11회","선생님이 주시는 과제 완료하기","선생님 개별 진도"],["12회","선생님이 주시는 과제 완료하기","선생님 개별 진도"]],"Bridge1|4":[["1회","English trophy 1 unit 1  3번 이상 듣고 읽고 녹음하기","English trophy 1 unit 1 & extra workbook"],["2회","English trophy 1 unit 1 단어공부하고 workbook완료/\nunit 2본문 3번 이상 듣고 읽고 녹음하기 (단어장은 Bridge 1 workbook에서 확인)","English trophy 1 unit 1 vocab test\nEnglish trophy 1 unit 2  & extra workbook"],["3회","English trophy 1 unit 2 단어공부하고 workbook완료/\nunit 3 본문 3번 이상 듣고 읽고 녹음하기","English trophy 1 unit 2 vocab test\nEnglish trophy 1 unit 3  & extra workbook"],["4회","English trophy 1 unit 3 단어공부하고 workbook완료/\nunit 4 본문 3번 이상 듣고 읽고 녹음하기  (클래스 카드로 단어,문장연습)","English trophy 1 unit 3 vocab test\nEnglish trophy 1 unit 4  & extra workbook"],["5회","English trophy 1 unit 4 단어공부하고 workbook완료/\nunit 5 본문 3번 이상 듣고 읽고 녹음하기  (클래스 카드로 단어,문장연습)","English trophy 1 unit 4 vocab test\nEnglish trophy 1 unit 5  & extra workbook"],["6회","English trophy 1 unit 5 단어공부하고 workbook완료/\nunit 6 본문 3번 이상 듣고 읽고 녹음하기  (클래스 카드로 단어,문장연습)","English trophy 1 unit 5 vocab test\nEnglish trophy 1 unit 6  & extra workbook"],["7회","English trophy 1 unit 6 단어공부하고 workbook완료/\nunit 7 본문 3번 이상 듣고 읽고 녹음하기  (클래스 카드로 단어,문장연습)","English trophy 1 unit 6 vocab test\nEnglish trophy 1 unit 7  & extra workbook"],["8회","English trophy 1 unit 7단어공부하고 workbook완료/\nunit 8 본문 3번 이상 듣고 읽고 녹음하기  (클래스 카드로 단어,문장연습)","English trophy 1 unit 7 vocab test\nEnglish trophy 1 unit 8  & extra workbook"],["9회","English trophy 1 unit 8 단어공부하고 workbook완료/\nunit 9 본문 3번 이상 듣고 읽고 녹음하기  (클래스 카드로 단어,문장연습)","English trophy 1 unit 8 vocab test\nEnglish trophy 1 unit 9  & extra workbook"],["10회","English trophy 1 unit 9 단어공부하고 workbook완료/\nunit 10 본문 3번 이상 듣고 읽고 녹음하기  (클래스 카드로 단어,문장연습)","English trophy 1 unit 9 vocab test\nEnglish trophy 1 unit 10  & extra workbook"],["11회","English trophy 1 unit 10 단어공부하고 workbook완료/\nunit 1_10 본문 3번 이상 듣고 읽고 녹음하기  (클래스 카드로 단어,문장연습)","English trophy 1 unit 10 vocab test\nEnglish trophy 1 unit 1~10 Review  workbook완료"],["12회","Wonderful world 1: unit 1 3번 이상 듣고 읽고 녹음하기  (클래스 카드로 단어,문장연습)","Wonderful world 1: unit 1 SB, WB & review ppt"],["13회","Wonderful world 1 unit 1 단어공부하고 workbook완료/unit 2 본문 3번 이상 듣고 읽고 녹음하기  (클래스 카드로 단어,문장연습)","Wonderful world 1 unit 1 vocab test\nWonderful world 1 unit 2 SB, WB & review ppt"],["14회","Wonderful world 1 unit 2 단어공부하고 workbook완료/unit 3 본문 3번 이상 듣고 읽고 녹음하기 (클래스 카드로 단어,문장연습)","Wonderful world 1 unit 2 vocab test \n Wonderful world 1 unit 3 SB, WB & review ppt"],["15회","Wonderful world 1 unit 3 단어공부하고 workbook완료/unit 4 본문 3번 이상 듣고 읽고 녹음하기 (클래스 카드로 단어,문장연습)","Wonderful world 1 unit 3 vocab test\n Wonderful world 1 unit 4 SB, WB & review ppt"],["16회","Wonderful world 1 unit 4 단어공부하고 workbook완료/unit 5 본문 3번 이상 듣고 읽고 녹음하기 (클래스 카드로 단어,문장연습)","Wonderful world 1 unit 4 vocab test \n Wonderful world 1 unit 5 SB, WB & review ppt"],["17회","Wonderful world 1 unit 5 단어공부하고 workbook완료/unit 6 본문 3번 이상 듣고 읽고 녹음하기 (클래스 카드로 단어,문장연습)","Wonderful world 1 unit 5 vocab test \n Wonderful world 1 unit 6 SB, WB & Chapter1.2 Review and Video"],["18회","Wonderful world 1 unit 6단어공부하고 workbook완료/unit 7 본문 3번 이상 듣고 읽고 녹음하기 (클래스 카드로 단어,문장연습)","Wonderful world 1 unit 6 vocab test \n Wonderful world 1 unit 7 SB, WB & review ppt"],["19회","Wonderful world 1 unit 7 단어공부하고 workbook완료/unit 8 본문 3번 이상 듣고 읽고 녹음하기 (클래스 카드로 단어,문장연습)","Wonderful world 1 unit 7 vocab test \n Wonderful world 1 unit 8 SB, WB & review ppt"],["20회","Wonderful world 1 unit 8 단어공부하고 workbook완료/unit 9 본문 3번 이상 듣고 읽고 녹음하기 (클래스 카드로 단어,문장연습)","Wonderful world 1 unit 8 vocab test \n Wonderful world 1 unit 9 SB, WB & review ppt"],["21회","Wonderful world 1 unit 9 단어공부하고 workbook완료/unit 10 본문 3번 이상 듣고 읽고 녹음하기 (클래스 카드로 단어,문장연습)","Wonderful world 1 unit 9 vocab test \n Wonderful world 1 unit 10 SB, WB & review ppt"],["22회","Wonderful world 1 unit 10 단어공부하고 workbook완료/unit 11 본문 3번 이상 듣고 읽고 녹음하기 (클래스 카드로 단어,문장연습)","Wonderful world 1 unit 10 vocab test \n Wonderful world 1 unit 11 SB, WB & review ppt"],["23회","Wonderful world 1 unit 11 단어공부하고 workbook완료/unit12 본문 3번 이상 듣고 읽고 녹음하기 (클래스 카드로 단어,문장연습)","Wonderful world 1 unit 11 vocab test \n Wonderful world 1 unit 12 SB, WB Chapter3.4 Review and Video"],["24회","Wonderful world 1 unit 12단어공부하고 workbook완료/unit 2 본문 3번 이상 듣고 읽고 녹음하기 (클래스 카드로 단어,문장연습)","Wonderful world 1 unit 12 vocab test \n Wonderful world 1 Review"]],"Frontier3|4":[["1회","No Homework","Pattern 1~6"],["2회","선생님이 제출하는 과제완료","Pattern 7~10 and weekly review"],["3회","선생님이 제출하는 과제완료","Pattern 11~16"],["4회","선생님이 제출하는 과제완료","Pattern 17~20 and weekly review"],["5회","선생님이 제출하는 과제완료","Pattern 21~24"],["6회","선생님이 제출하는 과제완료","Pattern 25~28"],["7회","선생님이 제출하는 과제완료","Pattern 29~30 and weekly review"],["8회","선생님이 제출하는 과제완료","Pattern 31~34"],["9회","선생님이 제출하는 과제완료","Pattern 35~38"],["10회","선생님이 제출하는 과제완료","Pattern 39~40 and weekly review"],["11회","선생님이 제출하는 과제완료","EXTRA"],["12회","선생님이 제출하는 과제완료","EXTRA"]],"Eldorado1|4":[["1회","[문법] No Homework\n[리스닝] Bricks listening Unit 1 단어 외우고 문제풀고 workbook완료하기","[문법] 선생님 개별 진도\n[리스닝] Unit 1 Vocab test"],["2회","[문법] 선생님이 제출하는 과제 완료하기(카톡 확인)\n[리스닝] Bricks listening Unit 2 단어 외우고 문제풀고 workbook완료하기","[문법] 선생님 개별 진도\n[리스닝] Unit 2 Vocab test"],["3회","[문법] 선생님이 제출하는 과제 완료하기(카톡 확인)\n[리스닝] Bricks listening Unit 3 단어 외우고 문제풀고 workbook완료하기","[문법] 선생님 개별 진도\n[리스닝] Unit 3 Vocab test"],["4회","[문법] 선생님이 제출하는 과제 완료하기(카톡 확인)\n[리스닝] Bricks listening Unit 4 단어 외우고 문제풀고 workbook완료하기","[문법] 선생님 개별 진도\n[리스닝] Unit 4 Vocab test"],["5회","[문법] 선생님이 제출하는 과제 완료하기(카톡 확인)\n[리스닝] Bricks listening Unit 5 단어 외우고 문제풀고 workbook완료하기","[문법] 선생님 개별 진도\n[리스닝] Unit 5 Vocab test"],["6회","[문법] 선생님이 제출하는 과제 완료하기(카톡 확인)\n[리스닝] Bricks listening Unit 6 단어 외우고 문제풀고 workbook완료하기","[문법] 선생님 개별 진도\n[리스닝] Unit 6 Vocab test"],["7회","[문법] 선생님이 제출하는 과제 완료하기(카톡 확인)\n[리스닝] Bricks listening Unit 7 단어 외우고 문제풀고 workbook완료하기","[문법] 선생님 개별 진도\n[리스닝] Unit 7 Vocab test"],["8회","[문법] 선생님이 제출하는 과제 완료하기(카톡 확인)\n[리스닝] Bricks listening Unit 8 단어 외우고 문제풀고 workbook완료하기","[문법] 선생님 개별 진도\n[리스닝] Unit 8 Vocab test"],["9회","[문법] 선생님이 제출하는 과제 완료하기(카톡 확인)\n[리스닝] Bricks listening Unit 9 단어 외우고 문제풀고 workbook완료하기","[문법] 선생님 개별 진도\n[리스닝] Unit 9 Vocab test"],["10회","[문법] 선생님이 제출하는 과제 완료하기(카톡 확인)\n[리스닝] Bricks listening Unit 10 단어 외우고 문제풀고 workbook완료하기","[문법] 선생님 개별 진도\n[리스닝] Unit 10 Vocab test"],["11회","[문법] 선생님이 제출하는 과제 완료하기(카톡 확인)\n[리스닝] Bricks listening Unit 11 단어 외우고 문제풀고 workbook완료하기","[문법] 선생님 개별 진도\n[리스닝] Unit 11 Vocab test"],["12회","[문법] 선생님이 제출하는 과제 완료하기(카톡 확인)\n[리스닝] Bricks listening Unit 12 단어 외우고 문제풀고 workbook완료하기","[문법] 선생님 개별 진도\n[리스닝] Unit 12 Vocab test"]],"Frontier1|4":[["1회","No Homework","Chapter 1"],["2회","p.106~108/p.120~122/p.134~136","Review test chapter 1/ Paragraph writing based on chapter 1"],["3회","선생님이 제출하는 과제 완료","Chapter 2"],["4회","p.109~110/p.123~124/p.137~138","Paragraph writing based on chapter 2"],["5회","선생님이 제출하는 과제 완료","Chapter 3"],["6회","p.111~113/p.125~127/p.139~141","Review test chapter 2. 3/ Paragraph writing based on Chapter 3"],["7회","선생님이 제출하는 과제 완료","Chapter 4"],["8회","p.114~115/p.128~129/p.142~143","Paragraph writing based on Chapter 4"],["9회","선생님이 제출하는 과제 완료","Chapter 5"],["10회","p.116~117/p.130~131/p.144~145","Paragraph writing based on Chapter 5"],["11회","선생님이 제출하는 과제 완료","Chapter 6"],["12회","p.118~119/p.132~133/p.146~152","Review test chapter 4~6/ Paragraph writing based on Chapter 6"]],"Goldrush2|4":[["1회","No Homework","Part 1"],["2회","선생님이 주시는 과제 완료하기","Part 1"],["3회","선생님이 주시는 과제 완료하기","Part 3"],["4회","선생님이 주시는 과제 완료하기","Part 3"],["5회","선생님이 주시는 과제 완료하기","Part 5"],["6회","선생님이 주시는 과제 완료하기","Part 5"],["7회","선생님이 주시는 과제 완료하기","Part 7"],["8회","선생님이 주시는 과제 완료하기","Part 7"],["9회","선생님이 주시는 과제 완료하기","Part 9"],["10회","선생님이 주시는 과제 완료하기","Part 9"],["11회","선생님이 주시는 과제 완료하기","Part 11"],["12회","선생님이 주시는 과제 완료하기","Part 11"]],"Mayflower3|0":[["1회","Unit 1 모르는 단어 뜻을 찾으며 본문 읽기·듣기·녹음","Unit 1"],["2회","Unit 2 듣기·읽기·녹음(듣고 읽을 때 클카 활용) / Unit 1 워크북 완료 및 Vocab Test 준비","Unit 1 Vocab test & collect the workbook / Unit 2"],["3회","Unit 3 듣기·읽기·녹음(듣고 읽을 때 클카 활용) / Unit 2 워크북 완료 및 Vocab Test 준비","Unit 2 Vocab test & collect the workbook /Unit 3"],["4회","Unit 4 듣기·읽기·녹음(듣고 읽을 때 클카 활용) / Unit 3 워크북 완료 및 Vocab Test 준비","Unit 3 Vocab test & collect the workbook /Unit 4"],["5회","Unit 5 듣기·읽기·녹음(듣고 읽을 때 클카 활용) / Unit 4 워크북 완료 및 Vocab Test 준비","Unit 4 Vocab test & collect the workbook /Unit 5"],["6회","Unit 6 듣기·읽기·녹음(듣고 읽을 때 클카 활용) / Unit 5 워크북 완료 및 Vocab Test 준비","Unit 5 Vocab test & collect the workbook /Unit 6"],["7회","Unit 7 듣기·읽기·녹음(듣고 읽을 때 클카 활용) / Unit 6 워크북 완료 및 Vocab Test 준비","Unit 6 Vocab test & collect the workbook /Unit 7"],["8회","Unit 8 듣기·읽기·녹음(듣고 읽을 때 클카 활용) / Unit 7 워크북 완료 및 Vocab Test 준비","Unit 7 Vocab test & collect the workbook /Unit 8"],["9회","Unit 9 듣기·읽기·녹음(듣고 읽을 때 클카 활용) / Unit 8 워크북 완료 및 Vocab Test 준비","Unit 8 Vocab test & collect the workbook /Unit 9"],["10회","Unit 10 듣기·읽기·녹음(듣고 읽을 때 클카 활용) / Unit 9 워크북 완료 및 Vocab Test 준비","Unit 9 Vocab test & collect the workbook / Unit 10"],["11회","Unit 11 듣기·읽기·녹음(듣고 읽을 때 클카 활용) / Unit 10 워크북 완료 및 Vocab Test 준비","Unit 10 Vocab test & collect the workbook / Unit 11"],["12회","Unit 12 듣기·읽기·녹음(듣고 읽을 때 클카 활용) / Unit 11 워크북 완료 및 Vocab Test 준비","Unit 11 Vocab test & collect the workbook / Unit 12"]],"Bridge2|1":[["1회","No Homework","Unit 1  SB"],["2회","Unit 1 WB 완료 | Unit 2 단어 암기(클래스카드) | 듣기 단어 시험 예습 *단어장은 Bridge 2 workbook에서 확인","Unit 2 Vocab Test & SB / Collect Workbooks"],["3회","Unit 1 WB 오답 복습(쓰기·읽기) | Unit 2 WB 완료 | Unit 3 단어 암기(클카)","Unit 3 Vocab Test & SB / Collect Workbooks"],["4회","Unit 2 WB 오답 복습(쓰기·읽기) | Unit 3 WB 완료 | Unit 4 단어 암기(클카)","Unit 4 Vocab Test & SB / Collect Workbooks"],["5회","Unit 3 WB 오답 복습(쓰기·읽기) | Unit 4 WB 완료 | Unit 5 단어 암기(클카)","Unit 5 Vocab Test & SB / Collect Workbooks"],["6회","Unit 4 WB 오답 복습(쓰기·읽기) | Unit 5 WB 완료 | Unit 6 단어 암기(클카)","Unit 6 Vocab Test & SB / Collect Workbooks"],["7회","Unit 5 WB 오답 복습(쓰기·읽기) | Unit 6 WB 완료 | Unit 7 단어 암기(클카)","Unit 7 Vocab Test & SB / Collect Workbooks"],["8회","Unit 6 WB 오답 복습(쓰기·읽기) | Unit 7 WB 완료 | Unit 8 단어 암기(클카)","Unit 8 Vocab Test & SB / Collect Workbooks"],["9회","Unit 7 WB 오답 복습(쓰기·읽기) | Unit 8 WB 완료 | Unit 9 단어 암기(클카)","Unit 9 Vocab Test & SB / Collect Workbooks"],["10회","Unit 8 WB 오답 복습(쓰기·읽기) | Unit 9 WB 완료 | Unit 10 단어 암기(클카)","Unit 10 Vocab Test & SB / Collect Workbooks"],["11회","Unit 9 WB 오답 복습(쓰기·읽기) | Unit 10 WB 완료 | Unit 11 단어 암기(클카)","Unit 11 Vocab Test & SB / Collect Workbooks"],["12회","Unit 10 WB 오답 복습(쓰기·읽기) | Unit 11 WB 완료 | Unit 12 단어 암기(클카)","Unit 12 Vocab Test & SB / Collect Workbooks"]],"Goldrush1|4":[["1회","No Homework","Chapter 1"],["2회","선생님이 주시는 과제 완료하기","Chapter 1"],["3회","선생님이 주시는 과제 완료하기","Chapter 2"],["4회","선생님이 주시는 과제 완료하기","Chapter 2"],["5회","선생님이 주시는 과제 완료하기","Chapter 3"],["6회","선생님이 주시는 과제 완료하기","Chapter 3"],["7회","선생님이 주시는 과제 완료하기","Chapter 4"],["8회","선생님이 주시는 과제 완료하기","Chapter 4"],["9회","선생님이 주시는 과제 완료하기","Chapter 5"],["10회","선생님이 주시는 과제 완료하기","Chapter 5"],["11회","선생님이 주시는 과제 완료하기","선생님 개별 진도"],["12회","선생님이 주시는 과제 완료하기","선생님 개별 진도"]],"Mayflower3|4":[["1회","No Homework","Chapter 1"],["2회","선생님이 주시는 과제 완료하기","Chapter 1"],["3회","선생님이 주시는 과제 완료하기","Chapter 3"],["4회","선생님이 주시는 과제 완료하기","Chapter 3"],["5회","선생님이 주시는 과제 완료하기","Chapter 5"],["6회","선생님이 주시는 과제 완료하기","Chapter 5"],["7회","선생님이 주시는 과제 완료하기","Chapter 7"],["8회","선생님이 주시는 과제 완료하기","Chapter 7"],["9회","선생님이 주시는 과제 완료하기","Chapter 9"],["10회","선생님이 주시는 과제 완료하기","Chapter 9"],["11회","선생님이 주시는 과제 완료하기","선생님 개별 진도"],["12회","선생님이 주시는 과제 완료하기","선생님 개별 진도"]],"Prime|0":[["1회","Section 01 지문 1 단어 확인, 본문 듣고 읽기, 문제 풀기","Section 01 지문 1 핵심 문장·오답 확인"],["2회","Section 01 지문 2 단어 확인, 본문 듣고 읽기, 문제 풀기 / 워크북 완료","Section 01 지문 2 핵심 문장·오답 확인 /\nSection 01 지문 1.2  Review Test 자료 배부"],["3회","Section 01 지문 1.2  Review Test 자료 (self test 하기) / \nSection 01 지문 3 단어 확인, 본문 듣고 읽기, 문제 풀기","Section 01지문 1.2  Review  Test /  \nSection 01 지문 3 핵심 문장·오답 확인"],["4회","Section 01 지문 4 단어 확인, 본문 듣고 읽기, 문제 풀기 /워크북 완료","Section 01 지문 4 핵심 문장·오답 확인 / Section 01 지문 3.4  Review Test 자료 배부"],["5회","Section 01 지문 3.4  Review Test 자료 (self test 하기) / Section 02 지문 1 단어 확인, 본문 듣고 읽기, 문제 풀기","Section 01지문 3.4  Review  Test /  Section 02 지문 1 핵심 문장·오답 확인"],["6회","Section 02 지문 2 단어 확인, 본문 듣고 읽기, 문제 풀기 / 워크북 완료","Section 01 지문 3.4 Review Test /\nSection 02 지문 2 핵심 문장·오답 확인 /\nSection 02 지문 1.2  Review Test 자료 배부"],["7회","Section 02 지문 1.2  Review Test 자료 (self test 하기) / \nSection 02 지문 3 단어 확인, 본문 듣고 읽기, 문제 풀기","Section 02지문 1.2  Review  Test /  \nSection 02 지문 3 핵심 문장·오답 확인"],["8회","Section 02 지문 4 단어 확인, 본문 듣고 읽기, 문제 풀기 /워크북 완료","Section 02 지문 4 핵심 문장·오답 확인 / Section 02 지문 3.4  Review Test 자료 배부"],["9회","Section 02 지문 3.4  Review Test 자료 (self test 하기) / Section 03 지문 1 단어 확인, 본문 듣고 읽기, 문제 풀기","Section 02지문 3.4  Review  Test /  Section 03 지문 1 핵심 문장·오답 확인"],["10회","Section 03 지문 2 단어 확인, 본문 듣고 읽기, 문제 풀기 / 워크북 완료","Section 03 지문 2 핵심 문장·오답 확인 /\nSection 03 지문 1.2  Review Test 자료 배부"],["11회","Section 03 지문 1.2  Review Test 자료 (self test 하기) / \nSection 03 지문 3 단어 확인, 본문 듣고 읽기, 문제 풀기","Section 03 지문 1.2  Review  Test /  \nSection 03 지문 3 핵심 문장·오답 확인"],["12회","Section 03 지문 4 단어 확인, 본문 듣고 읽기, 문제 풀기 /워크북 완료","Section 03 지문 4 핵심 문장·오답 확인 / Section 03지문 3.4  Review Test 자료 배부"],["13회","Section 03 지문 3.4  Review Test 자료 (self test 하기) / Section 04 지문 1 단어 확인, 본문 듣고 읽기, 문제 풀기","Section 03 지문 3.4  Review  Test / Section 04지문 1 핵심 문장·오답 확인"],["14회","Section 04 지문 2 단어 확인, 본문 듣고 읽기, 문제 풀기 / 워크북 완료","Section 04 지문 2 핵심 문장·오답 확인 /\nSection 04 지문 1.2  Review Test 자료 배부"],["15회","Section 04 지문 1.2  Review Test 자료 (self test 하기) / \nSection 04 지문 3 단어 확인, 본문 듣고 읽기, 문제 풀기","Section 04지문 1.2  Review  Test /  \nSection 04 지문 3 핵심 문장·오답 확인"],["16회","Section 04 지문 4 단어 확인, 본문 듣고 읽기, 문제 풀기 /워크북 완료","Section 04 지문 4 핵심 문장·오답 확인 / Section 04 지문 3.4  Review Test 자료 배부"],["17회","Section 04 지문 3.4  Review Test 자료 (self test 하기) / Section 05 지문 1 단어 확인, 본문 듣고 읽기, 문제 풀기","Section 04 지문 3.4  Review  Test / Section 05지문 1 핵심 문장·오답 확인"],["18회","Section 05 지문 2 단어 확인, 본문 듣고 읽기, 문제 풀기 / 워크북 완료","Section 05 지문 2 핵심 문장·오답 확인 /\nSection 05 지문 1.2  Review Test 자료 배부"],["19회","Section 05 지문 1.2  Review Test 자료 (self test 하기) / \nSection 05 지문 3 단어 확인, 본문 듣고 읽기, 문제 풀기","Section 05지문 1.2  Review  Test /  \nSection 05 지문 3 핵심 문장·오답 확인"],["20회","Section 05 지문 4 단어 확인, 본문 듣고 읽기, 문제 풀기 /워크북 완료","Section 05 지문 4 핵심 문장·오답 확인 / Section 05 지문 3.4  Review Test 자료 배부"],["21회","Section 05 지문 3.4  Review Test 자료 (self test 하기) / Section 06 지문 1 단어 확인, 본문 듣고 읽기, 문제 풀기","Section 05 지문 3.4  Review  Test / Section 06 지문 1 핵심 문장·오답 확인"],["22회","Section 06 지문 2 단어 확인, 본문 듣고 읽기, 문제 풀기 / 워크북 완료","Section 06 지문 2 핵심 문장·오답 확인 /\nSection 06 지문 1.2  Review Test 자료 배부"],["23회","Section 06 지문 1.2  Review Test 자료 (self test 하기) / \nSection 06 지문 3 단어 확인, 본문 듣고 읽기, 문제 풀기","Section 06지문 1.2  Review  Test /  \nSection 06 지문 3 핵심 문장·오답 확인"],["24회","Section 06 지문 4 단어 확인, 본문 듣고 읽기, 문제 풀기 /워크북 완료","Section 06 지문 4 핵심 문장·오답 확인 / Section 06 지문 3.4  Review Test 자료 배부"]],"Prime|4":[["1회","No Test","No Test"],["2회","Day 1 외우고 즐거운test, practice test완료하기","Day 1 TEST/즐거운test, practice test검사"],["3회","Day 2 외우고 즐거운test, practice test완료하기","Day 2 TEST/즐거운test, practice test검사"],["4회","Day 3 외우고 즐거운test, practice test완료하기","Day 3 TEST/즐거운test, practice test검사"],["5회","Day 4 외우고 즐거운test, practice test완료하기","Day 4 TEST/즐거운test, practice test검사"],["6회","Day 5 외우고 즐거운test, practice test완료하기","Day 5 TEST/즐거운test, practice test검사"],["7회","Day 6 외우고 즐거운test, practice test완료하기","Day 6 TEST/즐거운test, practice test검사"],["8회","Day 7 외우고 즐거운test, practice test완료하기","Day 7 TEST/즐거운test, practice test검사"],["9회","Day 8 외우고 즐거운test, practice test완료하기","Day 8 TEST/즐거운test, practice test검사"],["10회","Day 9 외우고 즐거운test, practice test완료하기","Day 9 TEST/즐거운test, practice test검사"],["11회","Day 10 외우고 즐거운test, practice test완료하기","Day 10 TEST/즐거운test, practice test검사"],["12회","Day 11 외우고 즐거운test, practice test완료하기","Day 11 TEST/즐거운test, practice test검사"],["13회","Day 12 외우고 즐거운test, practice test완료하기","Day 12 TEST/즐거운test, practice test검사"],["14회","Day 13 외우고 즐거운test, practice test완료하기","Day 13 TEST/즐거운test, practice test검사"],["15회","Day 14 외우고 즐거운test, practice test완료하기","Day 14 TEST/즐거운test, practice test검사"],["16회","Day 15 외우고 즐거운test, practice test완료하기","Day 15 TEST/즐거운test, practice test검사"],["17회","Day 16 외우고 즐거운test, practice test완료하기","Day 16 TEST/즐거운test, practice test검사"],["18회","Day 17 외우고 즐거운test, practice test완료하기","Day 17 TEST/즐거운test, practice test검사"],["19회","Day 18 외우고 즐거운test, practice test완료하기","Day 18 TEST/즐거운test, practice test검사"],["20회","Day 19 외우고 즐거운test, practice test완료하기","Day 19 TEST/즐거운test, practice test검사"],["21회","Day 20 외우고 즐거운test, practice test완료하기","Day 20 TEST/즐거운test, practice test검사"],["22회","Day 21 외우고 즐거운test, practice test완료하기","Day 21 TEST/즐거운test, practice test검사"],["23회","Day 22 외우고 즐거운test, practice test완료하기","Day 22 TEST/즐거운test, practice test검사"],["24회","Day 23 외우고 즐거운test, practice test완료하기","Day 23 TEST/즐거운test, practice test검사"],["25회","Day 24 외우고 즐거운test, practice test완료하기","Day 24 TEST/즐거운test, practice test검사"],["26회","Day 25 외우고 즐거운test, practice test완료하기","Day 25 TEST/즐거운test, practice test검사"],["27회","Day 26 외우고 즐거운test, practice test완료하기","Day 26 TEST/즐거운test, practice test검사"],["28회","Day 27 외우고 즐거운test, practice test완료하기","Day 27 TEST/즐거운test, practice test검사"],["29회","Day 28 외우고 즐거운test, practice test완료하기","Day 28 TEST/즐거운test, practice test검사"],["30회","Day 29 외우고 즐거운test, practice test완료하기","Day 29 TEST/즐거운test, practice test검사"],["31회","Day 30 외우고 즐거운test, practice test완료하기","Day 30 TEST/즐거운test, practice test검사"],["32회","Day 31 외우고 즐거운test, practice test완료하기","Day 31 TEST/즐거운test, practice test검사"],["33회","Day 32 외우고 즐거운test, practice test완료하기","Day 32 TEST/즐거운test, practice test검사"],["34회","Day 33 외우고 즐거운test, practice test완료하기","Day 33 TEST/즐거운test, practice test검사"],["35회","Day 34 외우고 즐거운test, practice test완료하기","Day 34 TEST/즐거운test, practice test검사"],["36회","Day 35 외우고 즐거운test, practice test완료하기","Day 35 TEST/즐거운test, practice test검사"]]}};
+
+    const DOW_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
+    const ALL_CLASS_DATES = DATA.dayDates['월수금'];
+    const MONTHS = ['2026-12', '2027-01', '2027-02', '2027-03'];
+    const MONTH_LABELS = { '2026-12': '12월', '2027-01': '1월', '2027-02': '2월', '2027-03': '3월' };
+
+    // Theme init
+    const savedTheme = localStorage.getItem('syllabus-theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+
+    function getDow(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return DOW_NAMES[new Date(y, m - 1, d).getDay()];
+    }
+    function fmtKorDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return `${y}년 ${m}월 ${d}일 (${getDow(dateStr)})`;
+    }
+    function fmtShort(dateStr) {
+      const [, m, d] = dateStr.split('-').map(Number);
+      return `${m}/${d}(${getDow(dateStr)})`;
+    }
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+    }
+    function getTotalSessions(item) {
+      if (item.total) return item.total;
+      return item.dayPattern.length === 2 ? 24 : 12;
+    }
+    function needsDiaryCheck(item) {
+      return !!(item && item.hr === '이미례' && item.level !== 'Bridge1');
+    }
+    function withDiaryCheck(item, prog) {
+      const base = prog || '(내용 없음)';
+      if (!needsDiaryCheck(item)) return base;
+      return `${base}\n• 일기장 체크하기`;
+    }
+    function getSession(item, dateStr) {
+      const dates = DATA.dayDates[item.dayPattern] || [];
+      const total = getTotalSessions(item);
+      const idx = dates.indexOf(dateStr);
+      if (idx === -1) {
+        const lastDate = dates[dates.length - 1];
+        if (lastDate && dateStr > lastDate) {
+          return {
+            idx: total,
+            total,
+            no: `${total}회 종강`,
+            hw: '-',
+            prog: `총 ${total}회 정규 진도 완료 (마지막 수업: ${fmtShort(lastDate)})`,
+            isCompleted: true,
+            nextDate: null,
+            nextProg: null
+          };
+        }
+        return null;
+      }
+      const list = DATA.books[item.bookKey] || [];
+      const row = list[idx] || [`${idx + 1}회`, '', ''];
+      const nextRow = list[idx + 1] || null;
+      return {
+        idx: idx + 1,
+        total,
+        no: row[0] || `${idx + 1}회`,
+        hw: row[1] || '-',
+        prog: withDiaryCheck(item, row[2]),
+        isCompleted: false,
+        nextDate: dates[idx + 1] || null,
+        nextProg: nextRow ? nextRow[2] : null
+      };
+    }
+
+    const defaultDate = (TODAY >= '2026-12-08' && TODAY <= '2027-03-15') ? TODAY : '2026-12-30';
+    let state = {
+      mode: 'date',
+      selectedDate: defaultDate,
+      selectedMonth: MONTHS.includes(defaultDate.slice(0, 7)) ? defaultDate.slice(0, 7) : '2026-12',
+      homeroomOnly: false,
+      selectedClassIdx: 0
+    };
+
+    document.getElementById('btn-today').textContent = `오늘 (${fmtShort(TODAY)})`;
+
+    function renderTabs() {
+      document.getElementById('tab-date').classList.toggle('active', state.mode === 'date');
+      document.getElementById('tab-class').classList.toggle('active', state.mode === 'class');
+      document.getElementById('view-date').classList.toggle('hidden', state.mode !== 'date');
+      document.getElementById('view-class').classList.toggle('hidden', state.mode !== 'class');
+    }
+
+    function renderMonthAndChips() {
+      const mEl = document.getElementById('month-tabs');
+      mEl.innerHTML = MONTHS.map(m =>
+        `<button data-month="${m}" class="month-btn ${m === state.selectedMonth ? 'active' : ''}">${MONTH_LABELS[m]}</button>`
+      ).join('');
+      mEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedMonth = btn.dataset.month;
+          renderMonthAndChips();
+        });
+      });
+
+      const cEl = document.getElementById('date-chips');
+      const monthDates = ALL_CLASS_DATES.filter(d => d.startsWith(state.selectedMonth));
+      cEl.innerHTML = monthDates.map(d => {
+        const cls = d === state.selectedDate ? 'active' : (d === TODAY ? 'today' : '');
+        return `<button data-date="${d}" class="date-chip ${cls}">${fmtShort(d)}${d === TODAY ? ' · 오늘' : ''}</button>`;
+      }).join('');
+      cEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => selectDate(btn.dataset.date));
+      });
+    }
+
+    function renderDateView() {
+      document.getElementById('date-input').value = state.selectedDate;
+      const d = state.selectedDate;
+      const dow = getDow(d);
+      const isClassDay = ALL_CLASS_DATES.includes(d);
+      const isToday = d === TODAY;
+      const daySlots = DATA.slots.filter(s => s.dow === dow && (!state.homeroomOnly || s.hr === '이미례'));
+
+      document.getElementById('date-banner').innerHTML = `
+        <div class="title-row">
+          <span class="banner-date">${fmtKorDate(d)}</span>
+          ${isToday ? '<span class="badge badge-primary">TODAY</span>' : ''}
+          ${isClassDay
+            ? `<span class="badge badge-secondary">수업 ${daySlots.length}개 교시</span>`
+            : `<span class="badge badge-outline">수업 없음</span>`}
+        </div>
+        <span class="muted">겨울학기 월·수·금 총 ${ALL_CLASS_DATES.length}일 중 ${isClassDay ? (ALL_CLASS_DATES.indexOf(d) + 1) + '일차' : '비수업일'}</span>
+      `;
+
+      const listEl = document.getElementById('schedule-list');
+      if (!isClassDay) {
+        const nextUp = ALL_CLASS_DATES.find(x => x > d) || ALL_CLASS_DATES[ALL_CLASS_DATES.length - 1];
+        const prevUp = [...ALL_CLASS_DATES].reverse().find(x => x < d) || ALL_CLASS_DATES[0];
+        listEl.innerHTML = `
+          <div class="card empty-card">
+            <div style="font-weight:700;">${fmtKorDate(d)}은 월·수·금 정규 수업일이 아니거나 휴원일입니다.</div>
+            <div class="muted">가까운 수업일로 이동해 진도를 확인해 보세요.</div>
+            <div class="nav-group" style="margin-top:4px;">
+              <button type="button" class="btn" onclick="selectDate('${prevUp}')">이전 수업일 (${fmtShort(prevUp)})</button>
+              <button type="button" class="btn btn-primary" onclick="selectDate('${nextUp}')">다음 수업일 (${fmtShort(nextUp)})</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (daySlots.length === 0) {
+        listEl.innerHTML = `<div class="card empty-card muted">조건에 맞는 수업이 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = daySlots.map(slot => {
+        const sess = getSession(slot, d);
+        const isMyHomeroom = slot.hr === '이미례';
+        const displayCls = slot.cls.replace('Bridge1_4a_MWF_4a', 'Bridge1_MWF_4a');
+
+        return `
+          <article class="card period-card">
+            <div class="period-head">
+              <div class="period-meta">
+                <span class="badge-rect badge-primary">${slot.p}교시</span>
+                <span class="period-time">${slot.time}</span>
+                <h2 class="class-name">${displayCls}</h2>
+                <span class="badge ${isMyHomeroom ? 'badge-secondary' : 'badge-outline'}">담임: ${slot.hr}</span>
+              </div>
+              ${sess ? `<span class="badge-rect badge-outline">${sess.isCompleted ? sess.no : `${sess.no} / ${sess.total}회`}</span>` : ''}
+            </div>
+
+            <div class="book-line">
+              <span>교재:</span>
+              <strong>${slot.displayBook}</strong>
+              <span>(${slot.dayPattern} · 총 ${getTotalSessions(slot)}회)</span>
+            </div>
+
+            <div class="grid-2">
+              <div class="info-box">
+                <div class="info-label prog">오늘 수업 진도 (Class progress)</div>
+                <div class="info-body">${sess ? escapeHtml(sess.prog) : '-'}</div>
+              </div>
+              <div class="info-box">
+                <div class="info-label hw">사전 숙제 / 과제 (Homework)</div>
+                <div class="info-body">${sess ? escapeHtml(sess.hw) : '-'}</div>
+              </div>
+            </div>
+
+            ${(slot.extras || []).map(ex => {
+              const exSess = getSession(ex, d);
+              if (!exSess) return '';
+              return `
+                <div class="extra-wrap">
+                  <div class="extra-head">
+                    <div class="book-line">
+                      <span class="badge-rect badge-secondary">추가 교재</span>
+                      <strong>${ex.displayBook}</strong>
+                      <span>(${ex.labelPattern || ex.dayPattern} · 총 ${getTotalSessions(ex)}회)</span>
+                    </div>
+                    <span class="badge-rect badge-outline">${exSess.isCompleted ? exSess.no : `${exSess.no} / ${exSess.total}회`}</span>
+                  </div>
+                  <div class="grid-2">
+                    <div class="info-box">
+                      <div class="info-label prog">오늘 단어 진도 / 테스트</div>
+                      <div class="info-body">${escapeHtml(exSess.prog)}</div>
+                    </div>
+                    <div class="info-box">
+                      <div class="info-label hw">단어 숙제 (Homework)</div>
+                      <div class="info-body">${escapeHtml(exSess.hw)}</div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+
+            ${sess && sess.nextDate && sess.nextProg ? `
+              <div class="next-row">
+                <strong>다음 수업 (${fmtShort(sess.nextDate)}):</strong>
+                <span>${escapeHtml(sess.nextProg).replace(/<br>/g, ' · ')}</span>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function buildUniqueClasses() {
+      const seen = new Set();
+      const out = [];
+      for (const s of DATA.slots) {
+        if (!s.bookKey) continue;
+        const key = `${s.cls}|${s.book}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          out.push(s);
+        }
+        for (const ex of (s.extras || [])) {
+          const exKey = `${s.cls}|${ex.book}`;
+          if (!seen.has(exKey)) {
+            seen.add(exKey);
+            out.push({
+              cls: s.cls,
+              hr: s.hr,
+              level: s.level,
+              book: ex.book,
+              displayBook: ex.displayBook,
+              bookKey: ex.bookKey,
+              dayPattern: ex.dayPattern,
+              labelPattern: ex.labelPattern,
+              total: ex.total
+            });
+          }
+        }
+      }
+      return out;
+    }
+
+    const UNIQUE_CLASSES = buildUniqueClasses();
+
+    function renderClassSelect() {
+      const sel = document.getElementById('class-select');
+      sel.innerHTML = UNIQUE_CLASSES.map((s, i) => {
+        const displayCls = s.cls.replace('Bridge1_4a_MWF_4a', 'Bridge1_MWF_4a');
+        const total = getTotalSessions(s);
+        const pat = s.labelPattern || s.dayPattern;
+        return `<option value="${i}" ${i === state.selectedClassIdx ? 'selected' : ''}>[${pat} · 총 ${total}회] ${displayCls} — ${s.displayBook} (담임: ${s.hr})</option>`;
+      }).join('');
+    }
+
+    function renderClassView() {
+      const slot = UNIQUE_CLASSES[state.selectedClassIdx];
+      const dates = DATA.dayDates[slot.dayPattern] || [];
+      const sessions = DATA.books[slot.bookKey] || [];
+      const detail = document.getElementById('class-detail');
+
+      detail.innerHTML = dates.map((dt, i) => {
+        const row = sessions[i] || [`${i + 1}회`, '', ''];
+        const isToday = dt === TODAY;
+        return `
+          <div class="card session-card ${isToday ? 'is-today' : ''}">
+            <div class="period-head" style="margin-bottom:8px;">
+              <div class="period-meta">
+                <span class="badge-rect ${isToday ? 'badge-primary' : 'badge-secondary'}">${row[0] || (i + 1) + '회'}</span>
+                <button type="button" class="link-btn" onclick="jumpToDate('${dt}')">${fmtKorDate(dt)}</button>
+                ${isToday ? '<span class="badge badge-primary">오늘</span>' : ''}
+              </div>
+              <span class="period-time">${dt}</span>
+            </div>
+            <div class="grid-2">
+              <div class="info-box">
+                <div class="info-label prog">진도</div>
+                <div class="info-body">${escapeHtml(withDiaryCheck(slot, row[2]))}</div>
+              </div>
+              <div class="info-box">
+                <div class="info-label hw">숙제</div>
+                <div class="info-body">${escapeHtml(row[1] || '-')}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectDate(dateStr) {
+      state.selectedDate = dateStr;
+      const ym = dateStr.slice(0, 7);
+      if (MONTHS.includes(ym)) state.selectedMonth = ym;
+      renderMonthAndChips();
+      renderDateView();
+    }
+    function jumpToDate(dateStr) {
+      state.mode = 'date';
+      renderTabs();
+      selectDate(dateStr);
+    }
+
+    document.getElementById('tab-date').addEventListener('click', () => { state.mode = 'date'; renderTabs(); renderDateView(); });
+    document.getElementById('tab-class').addEventListener('click', () => { state.mode = 'class'; renderTabs(); renderClassView(); });
+    document.getElementById('date-input').addEventListener('change', (e) => { if (e.target.value) selectDate(e.target.value); });
+    document.getElementById('btn-today').addEventListener('click', () => selectDate(TODAY));
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      const prev = [...ALL_CLASS_DATES].reverse().find(x => x < state.selectedDate);
+      if (prev) selectDate(prev);
+    });
+    document.getElementById('btn-next').addEventListener('click', () => {
+      const next = ALL_CLASS_DATES.find(x => x > state.selectedDate);
+      if (next) selectDate(next);
+    });
+    document.getElementById('chk-homeroom').addEventListener('change', (e) => { state.homeroomOnly = e.target.checked; renderDateView(); });
+    document.getElementById('class-select').addEventListener('change', (e) => { state.selectedClassIdx = Number(e.target.value); renderClassView(); });
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('syllabus-theme', isDark ? 'dark' : 'light');
+    });
+
+    renderTabs();
+    renderMonthAndChips();
+    renderClassSelect();
+    renderDateView();
+  </script>
+</body>
+</html>
